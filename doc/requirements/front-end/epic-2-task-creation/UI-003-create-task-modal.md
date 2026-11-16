@@ -14,27 +14,28 @@ As a user, I want to create a task in a dedicated flow with validation and clear
 
 ## Test Plan
 
-1. **UT** - Ticket's functional ACs are covered with unit tests (or integration tests, if it is not possible to cover on unit level)
+1. **UT** - N/A. The defaults, the empty-title and 100-character checks, and the duplicate and generic messages are reached by rendering the create flow with `POST /v1/tasks` stubbed. The length rule is one threshold
 2. **IT**
-   - Should create task with all values, send correct POST request and add new task to the list after successful response
-   - Should create task with required values, send correct POST request and add new task to the list after successful response
-   - Should allow successful creation after invalid title is corrected
-   - Should not create a task when create form is closed without saving, and should reset form on reopen
-   - Should allow retry and create task after initial POST failure
-   - Should allow opening create form when initial GET tasks fails with HTTP500/network-error
-   - Should close create form when refresh GET fails with HTTP500/network-error after successful POST
-   - Should display generic error on create form when POST request is rejected with HTTP400/HTTP500/network-error
-   - Should have translations for create flow
+   - Should open the create flow from the create entry point with a required title, an optional description, status defaulting to TODO, and priority defaulting to MEDIUM
+   - Should offer status TODO, IN_PROGRESS, and DONE, and priority LOW, MEDIUM, and HIGH
+   - Should disable submit when the title is empty
+   - Should show `"Title must not exceed 100 characters"` and send no POST when the title is longer than 100 characters, clear that error when the title is edited, and create the task when the corrected title is submitted
+   - Should show `"Task with this title already exists"` when `POST /v1/tasks` reports that the title already exists
+   - Should show `"Failed to create task. Please try again."` when `POST /v1/tasks` fails with HTTP 400, HTTP 500, or a network error
+   - Should show a loading spinner while POST is in progress, then close the create flow and show the new task in the list, when POST succeeds for a task with every field and for a task with only a title
+   - Should send no POST when the create flow is closed without saving, and show an empty form when it is opened again
+   - Should have translations for the create flow
+   - **Note:** The create entry point staying available when the list GET fails is [UI-001](../epic-1-task-display/UI-001-tasks-table.md).
 3. **Pact**
-   - Should have POST `/v1/tasks` consumer test (HTTP 201 with task response)
-   - Should have POST `/v1/tasks` consumer test (HTTP 409 duplicate title)
+   - Should have a `POST /v1/tasks` consumer test (HTTP 201 with the created task)
+   - Should have a `POST /v1/tasks` consumer test (HTTP 409 duplicate title)
 4. **E2E**
-   - Should create task through complete UI workflow
+   - Should create a task through the complete UI workflow
 5. **Accessibility**
-   - axe-core checks on create flow in E2E
+   - axe-core checks on the create flow in E2E
 6. **UAT**
-   - Should create task
+   - Should create a task
 7. **Manual**
    - Visual check
-   - Focus management within create flow
+   - Focus management within the create flow
    - Screen reader announcements for validation errors

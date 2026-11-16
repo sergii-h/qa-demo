@@ -12,15 +12,15 @@ As a user, I want to delete a task from the list without a confirmation dialog.
 
 ## Test Plan
 
-1. **UT** - Ticket's functional ACs are covered with unit tests (or integration tests, if it is not possible to cover on unit level)
+1. **UT** - N/A. The delete call, removal after success, and keeping the row on failure are reached by activating Delete on the rendered list with `DELETE /v1/tasks/{taskId}` stubbed
 2. **IT**
-   - Should send delete request with selected task ID when delete is triggered and remove task from list after successful delete response
-   - Should keep task in list when delete fails with HTTP500/network-error
-   - Should allow delete retry after failure and remove task when retry succeeds
+   - Should call `DELETE /v1/tasks/{taskId}` and remove that task from the list, without a full reload, when Delete succeeds
+   - Should keep the task in the list when Delete fails with HTTP 500 or a network error
+   - Should remove the task when Delete is tried again and the retry succeeds
 3. **Pact**
-   - Should have DELETE `/v1/tasks/{id}` consumer test (HTTP 204)
+   - Should have a `DELETE /v1/tasks/{id}` consumer test (HTTP 204)
 4. **E2E**
-   - Should delete task through UI and verify removal from list
+   - Should delete a task from the list and show that it is gone
 5. **Accessibility** - N/A
 6. **UAT** - N/A
 7. **Manual**

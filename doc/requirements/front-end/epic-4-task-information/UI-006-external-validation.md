@@ -12,16 +12,15 @@ As a user, I want a validation indicator in the detail view so I know if externa
 
 ## Test Plan
 
-1. **UT** - Ticket's functional ACs are covered with unit tests (or integration tests, if it is not possible to cover on unit level)
+1. **UT** - N/A. The green check, the red X, and a failed validation request are reached by rendering the detail view with `GET /v1/tasks/isValid/{taskId}` stubbed
 2. **IT**
-   - Should display validated state when external validation returns true
-   - Should display not-validated state when external validation returns false
-   - Should not open info form when task details request fails with HTTP500/network-error and display generic load task info error
-   - Should show invalid validation sign when validation request fails with HTTP500/network-error and display generic load task info error
+   - Should call `GET /v1/tasks/isValid/{taskId}` independently of the task fetch, and show a green check with the label `"Validated:"`, when the response is true
+   - Should show a red X with the label `"Validated:"` when the response is false
+   - Should keep the detail view usable and show the red X when the validation request fails with HTTP 500 or a network error
+   - **Note:** A failed task fetch is [UI-005](UI-005-info-task-modal.md).
 3. **Pact**
-   - Should have GET `/v1/tasks/isValid/{id}` consumer test (HTTP 200 with boolean)
-4. **E2E**
-   - Covered by UI-005 (detail view E2E test)
+   - Should have a `GET /v1/tasks/isValid/{id}` consumer test (HTTP 200 with a boolean)
+4. **E2E** - Covered by [UI-005](UI-005-info-task-modal.md) (the detail view journey)
 5. **Accessibility** - N/A
 6. **UAT** - N/A
 7. **Manual**

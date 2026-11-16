@@ -13,27 +13,26 @@ As a user, I want to edit a task in a pre-populated flow with the same validatio
 
 ## Test Plan
 
-1. **UT** - Ticket's functional ACs are covered with unit tests (or integration tests, if it is not possible to cover on unit level)
+1. **UT** - N/A. Prefill, the title checks, and the save and discard paths are reached by rendering the edit flow with `GET /v1/tasks/{id}` and `PUT /v1/tasks/{id}` stubbed. The title rule is the same one threshold as create, shown here on this screen
 2. **IT**
-   - Should update task with modified values, send correct PUT request and show modified task title in the list after successful response
-   - Should update task with removed description
-   - Should not modify task when edit form is closed without saving
-   - Should proceed with save after user corrects invalid title
-   - Should allow opening edit form when initial GET tasks fails with HTTP500/network-error
-   - Should close edit form when refresh GET fails with HTTP500/network-error after successful PUT
-   - Should allow retry and save task after initial PUT failure
-   - Should display generic error on edit form when PUT request is rejected with HTTP400/HTTP500/network-error
-   - Should have translations for edit flow
+   - Should open the edit flow titled with the task name, show a spinner while `GET /v1/tasks/{id}` is in progress, then show that task's title, description, status, and priority, and the same status and priority options as [UI-003](../epic-2-task-creation/UI-003-create-task-modal.md)
+   - Should disable Save when the title is empty
+   - Should show `"Title must not exceed 100 characters"` and send no PUT when the title is longer than 100 characters, clear that error when the title is edited, and save the task when the corrected title is submitted
+   - Should show `"Task with this title already exists"` when `PUT /v1/tasks/{id}` reports that the title belongs to another task
+   - Should show `"Failed to update task..."` when `PUT /v1/tasks/{id}` fails with HTTP 400, HTTP 500, or a network error
+   - Should show a spinner during PUT, then close the edit flow and show the updated task in the list, when save succeeds, including when the description is removed
+   - Should leave the task unchanged and send no PUT when the edit flow is closed without saving
+   - Should have translations for the edit flow
 3. **Pact**
-   - Should have GET `/v1/tasks/{id}` consumer test (HTTP 200)
-   - Should have PUT `/v1/tasks/{id}` consumer test (HTTP 200 with updated task)
-   - Should have PUT `/v1/tasks/{id}` consumer test (HTTP 409 duplicate title)
+   - Should have a `PUT /v1/tasks/{id}` consumer test (HTTP 200 with the updated task)
+   - Should have a `PUT /v1/tasks/{id}` consumer test (HTTP 409 duplicate title)
+   - **Note:** The `GET /v1/tasks/{id}` consumer contract is [UI-005](../epic-4-task-information/UI-005-info-task-modal.md).
 4. **E2E**
-   - Should edit task through complete UI workflow
+   - Should edit a task through the complete UI workflow
 5. **Accessibility**
-   - axe-core checks on edit flow in E2E
+   - axe-core checks on the edit flow in E2E
 6. **UAT** - N/A
 7. **Manual**
    - Visual check
-   - Focus management within edit flow
+   - Focus management within the edit flow
    - Screen reader announcements for validation errors
