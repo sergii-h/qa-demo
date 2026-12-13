@@ -7,6 +7,10 @@ const LANGUAGE_OPTIONS = [
     { label: 'ES', value: 'es' },
 ];
 
+const languageOptionTemplate = (option: { label: string; value: string }) => (
+    <span data-testid={`language-option-${option.value}`}>{option.label}</span>
+);
+
 export const LanguageSwitcher = () => {
     const { t, i18n } = useTranslation();
     const languageSwitcherId = 'language-switcher-input';
@@ -20,6 +24,7 @@ export const LanguageSwitcher = () => {
                 data-testid="language-switcher"
                 value={i18n.resolvedLanguage}
                 options={LANGUAGE_OPTIONS}
+                itemTemplate={languageOptionTemplate}
                 onChange={(e) => i18n.changeLanguage(e.value)}
                 pt={{
                     select: { 'aria-label': t('languageSwitcher.label') },
