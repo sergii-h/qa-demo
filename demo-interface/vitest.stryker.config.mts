@@ -5,7 +5,7 @@ export default mergeConfig(
   baseConfig,
   defineConfig({
     test: {
-      include: ['src/**/*.unit.test.{ts,tsx}'],
+      include: ['src/**/*.{unit,integration}.test.{ts,tsx}'],
       coverage: {
         enabled: false,
       },
