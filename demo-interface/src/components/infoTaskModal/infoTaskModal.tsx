@@ -4,8 +4,9 @@ import {Button} from 'primereact/button';
 import {ProgressSpinner} from 'primereact/progressspinner';
 import {Tag} from 'primereact/tag';
 import {useTranslation} from 'react-i18next';
-import ITask, {TaskStatus, TaskPriority} from '../../interfaces/ITask';
+import ITask from '../../interfaces/ITask';
 import {getTask, getIsValid} from '../../services';
+import {getSeverityForPriority, getSeverityForStatus} from '../../utils/taskSeverity';
 
 interface IProps {
     onClose: () => void;
@@ -16,18 +17,18 @@ export const InfoTaskModal = (props: IProps) => {
     const { t } = useTranslation();
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [task, setTask] = useState<ITask | null>(null);
-    const [valid, setValid] = useState<boolean>(false);
-    const [taskLoadError, setTaskLoadError] = useState<string | null>(null);
+    const [valid, setValid] = useState<boolean | null>(null);
+    const [taskLoadError, setTaskLoadError] = useState(false);
 
     useEffect(() => {
         getTask(props.taskId)
             .then((task: ITask) => {
                 setTask(task);
-                setTaskLoadError(null);
+                setTaskLoadError(false);
             })
-            .catch((error: Error) => {
+            .catch(() => {
                 setTask(null);
-                setTaskLoadError(error.message);
+                setTaskLoadError(true);
             })
             .finally(() => {
                 setIsLoading(false);
@@ -41,22 +42,6 @@ export const InfoTaskModal = (props: IProps) => {
     const onHide = () => {
         props.onClose();
     }
-
-    const getSeverityForStatus = (status: TaskStatus) => {
-        switch (status) {
-            case TaskStatus.TODO: return 'info';
-            case TaskStatus.IN_PROGRESS: return 'warning';
-            case TaskStatus.DONE: return 'success';
-        }
-    };
-
-    const getSeverityForPriority = (priority: TaskPriority) => {
-        switch (priority) {
-            case TaskPriority.LOW: return 'success';
-            case TaskPriority.MEDIUM: return 'warning';
-            case TaskPriority.HIGH: return 'danger';
-        }
-    };
 
     const tagPt = (severity: 'info' | 'warning' | 'success' | 'danger') => {
         const colors: Record<typeof severity, string> = {
@@ -115,9 +100,11 @@ export const InfoTaskModal = (props: IProps) => {
                 <p data-testid="updated-date">{task?.updatedDate ? new Date(task.updatedDate).toLocaleString() : t('infoTaskModal.na')}</p>
                 
                 <label id="valid" className="block">{t('infoTaskModal.validated')} {
-                    valid
+                    valid === true
                      ? <i data-testid="valid" className="pi pi-check" style={{ color: 'green' }}/>
-                     : <i data-testid="notValid" className="pi pi-times" style={{ color: 'red' }}/>
+                     : valid === false
+                     ? <i data-testid="notValid" className="pi pi-times" style={{ color: 'red' }}/>
+                     : null
                      }
                 </label>
             </>}

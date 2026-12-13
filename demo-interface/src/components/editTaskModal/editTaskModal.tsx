@@ -8,6 +8,7 @@ import {Dropdown} from 'primereact/dropdown';
 import {useTranslation} from 'react-i18next';
 import ITask, {TaskStatus, TaskPriority} from '../../interfaces/ITask';
 import {getTask, updateTask} from '../../services';
+import {isTitleBlank, isTitleTooLong} from '../../utils/taskTitle';
 
 const statusDropdownItemTemplate = (option: { label: string; value: TaskStatus }) => (
     <span data-testid={`status-dropdown-option-${option.value}`}>{option.label}</span>
@@ -56,20 +57,14 @@ export const EditTaskModal = (props: IProps) => {
                 setStatus(task.status);
                 setPriority(task.priority);
             })
-            .catch(() => {
-                setTask(null);
-                setTitle('');
-                setDescription('');
-                setStatus(TaskStatus.TODO);
-                setPriority(TaskPriority.MEDIUM);
-            })
+            .catch(() => undefined)
             .finally(() => {
                 setIsLoading(false);
             });
     }, [props.taskId]);
 
     const validateTitle = (): boolean => {
-        if (title.trim().length > 100) {
+        if (isTitleTooLong(title)) {
             setTitleError(t('common.titleTooLong'));
             return false;
         }
@@ -106,7 +101,7 @@ export const EditTaskModal = (props: IProps) => {
         }
     }
 
-    const isSaveDisabled = !title.trim();
+    const isSaveDisabled = isTitleBlank(title);
 
     const renderFooter = () => {
         return (
@@ -154,6 +149,7 @@ export const EditTaskModal = (props: IProps) => {
                     <label htmlFor="description" className="block">{t('common.description')}</label>
                     <InputTextarea
                         id="description"
+                        data-testid="edit-task-description-input"
                         aria-describedby="description-help"
                         className="block"
                         style={{ width: '100%' }}

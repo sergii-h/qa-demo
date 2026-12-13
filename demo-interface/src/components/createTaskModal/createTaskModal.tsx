@@ -8,6 +8,7 @@ import {Dropdown} from 'primereact/dropdown';
 import {useTranslation} from 'react-i18next';
 import {createTask} from '../../services';
 import {TaskStatus, TaskPriority} from '../../interfaces/ITask';
+import {isTitleBlank, isTitleTooLong} from '../../utils/taskTitle';
 
 const statusDropdownItemTemplate = (option: { label: string; value: TaskStatus }) => (
     <span data-testid={`status-dropdown-option-${option.value}`}>{option.label}</span>
@@ -47,7 +48,7 @@ export const CreateTaskModal = (props: IProps) => {
     ];
 
     const validateTitle = (): boolean => {
-        if (title.trim().length > 100) {
+        if (isTitleTooLong(title)) {
             setTitleError(t('common.titleTooLong'));
             return false;
         }
@@ -83,7 +84,7 @@ export const CreateTaskModal = (props: IProps) => {
         }
     }
 
-    const isSaveDisabled = !title.trim() || isSubmitting;
+    const isSaveDisabled = isTitleBlank(title) || isSubmitting;
 
     const renderFooter = () => {
         return (
@@ -125,6 +126,7 @@ export const CreateTaskModal = (props: IProps) => {
                     <label htmlFor="description" className="block">{t('common.description')}</label>
                     <InputTextarea
                         id="description"
+                        data-testid="create-task-description-input"
                         aria-describedby="description-help"
                         className="block"
                         style={{ width: '100%' }}

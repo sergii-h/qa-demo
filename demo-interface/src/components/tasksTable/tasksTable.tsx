@@ -7,8 +7,9 @@ import {useTranslation} from 'react-i18next';
 import InfoTaskModal from '../infoTaskModal';
 import EditTaskModal from '../editTaskModal';
 import CreateTaskModal from '../createTaskModal';
-import ITask, {TaskStatus, TaskPriority} from '../../interfaces/ITask';
+import ITask from '../../interfaces/ITask';
 import {deleteTask, getTasks} from '../../services';
+import {getSeverityForPriority, getSeverityForStatus} from '../../utils/taskSeverity';
 
 export const TasksTable = () => {
     const { t, i18n } = useTranslation();
@@ -49,27 +50,13 @@ export const TasksTable = () => {
         <span data-testid={`task-title-${rowData.id}`}>{rowData.title}</span>
     );
 
-    const statusBodyTemplate = (rowData: ITask) => {
-        const getSeverity = (status: TaskStatus) => {
-            switch (status) {
-                case TaskStatus.TODO: return 'info';
-                case TaskStatus.IN_PROGRESS: return 'warning';
-                case TaskStatus.DONE: return 'success';
-            }
-        };
-        return <Tag data-testid={`status-tag-${rowData.status}`} value={t(`common.taskStatus.${rowData.status}`)} severity={getSeverity(rowData.status)} />;
-    };
+    const statusBodyTemplate = (rowData: ITask) => (
+        <Tag data-testid={`status-tag-${rowData.status}`} value={t(`common.taskStatus.${rowData.status}`)} severity={getSeverityForStatus(rowData.status)} />
+    );
 
-    const priorityBodyTemplate = (rowData: ITask) => {
-        const getSeverity = (priority: TaskPriority) => {
-            switch (priority) {
-                case TaskPriority.LOW: return 'success';
-                case TaskPriority.MEDIUM: return 'warning';
-                case TaskPriority.HIGH: return 'danger';
-            }
-        };
-        return <Tag data-testid={`priority-tag-${rowData.priority}`} value={t(`common.taskPriority.${rowData.priority}`)} severity={getSeverity(rowData.priority)} />;
-    };
+    const priorityBodyTemplate = (rowData: ITask) => (
+        <Tag data-testid={`priority-tag-${rowData.priority}`} value={t(`common.taskPriority.${rowData.priority}`)} severity={getSeverityForPriority(rowData.priority)} />
+    );
 
     const actionsBodyTemplate = (rowData: any) => {
         return (
@@ -120,7 +107,19 @@ export const TasksTable = () => {
                 className="p-button-info add-task-button"
             />
             <div className="card">
-                <DataTable key={i18n.resolvedLanguage} className="tasks-table" value={tasks} stripedRows responsiveLayout="scroll">
+                <DataTable
+                    key={i18n.resolvedLanguage}
+                    className="tasks-table"
+                    value={tasks}
+                    stripedRows
+                    responsiveLayout="scroll"
+                    pt={{
+                        bodyRow: (options) => {
+                            const { index } = options!.context as unknown as { index: number };
+                            return { 'data-testid': `task-row-${tasks[index].id}` };
+                        },
+                    }}
+                >
                     <Column field="title" header={t('tasksTable.columns.title')} body={titleBodyTemplate} style={{ width: '30%' }} />
                     <Column field="status" header={t('tasksTable.columns.status')} body={statusBodyTemplate} style={{ width: '15%' }} />
                     <Column field="priority" header={t('tasksTable.columns.priority')} body={priorityBodyTemplate} style={{ width: '15%' }} />
