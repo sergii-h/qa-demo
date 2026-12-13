@@ -7,6 +7,9 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'happy-dom',
+    env: {
+      TZ: 'UTC',
+    },
     setupFiles: './src/setupTests.ts',
     css: true,
     exclude: [
