@@ -55,7 +55,8 @@
     "priority": "Prioridad:",
     "created": "Creado:",
     "lastUpdated": "Última actualización:",
-    "validated": "Validado:"
+    "validated": "Validado:",
+    "failedToLoad": "No se pudo cargar la información de la tarea. Inténtalo de nuevo."
   },
   "languageSwitcher": {
     "label": "Idioma"
