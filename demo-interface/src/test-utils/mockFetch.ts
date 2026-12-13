@@ -5,6 +5,7 @@ type ResponseMapEntry = {
   statusText?: string;
   headers?: Record<string, string>;
   reject?: boolean | string | Error;
+  defer?: boolean;
 };
 
 type MethodResponses = {
@@ -14,6 +15,11 @@ type MethodResponses = {
 type ResponseMap = Record<string, ResponseMapEntry | ResponseMapEntry[] | MethodResponses>;
  
 const callCounters: Record<string, number> = {};
+const deferredResponses: Array<() => void> = [];
+
+const releaseDeferredResponse = () => {
+  deferredResponses.shift()?.();
+};
  
 const isMethodResponses = (value: unknown): value is MethodResponses => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
@@ -24,6 +30,7 @@ const isMethodResponses = (value: unknown): value is MethodResponses => {
  
 const mockFetchResponse = (responseMap: ResponseMap, strictMode = false) => {
   Object.keys(callCounters).forEach(key => delete callCounters[key]);
+  deferredResponses.length = 0;
 
   return vi.mocked(globalThis.fetch as ReturnType<typeof vi.fn>).mockImplementation((url: string, requestPayload: unknown) => {
     const method = (requestPayload as { method?: string } | undefined)?.method || 'GET';
@@ -106,8 +113,7 @@ const mockFetchResponse = (responseMap: ResponseMap, strictMode = false) => {
 
       const status = entry.status ?? 200;
       const ok = entry.ok ?? (status >= 200 && status < 300);
-
-      return Promise.resolve({
+      const response = {
         ok,
         status,
         statusText: entry.statusText ?? 'OK',
@@ -122,7 +128,15 @@ const mockFetchResponse = (responseMap: ResponseMap, strictMode = false) => {
           },
         },
         json: async () => entry.body,
-      } as Response);
+      } as Response;
+
+      if (entry.defer) {
+        return new Promise<Response>((resolve) => {
+          deferredResponses.push(() => resolve(response));
+        });
+      }
+
+      return Promise.resolve(response);
     }
 
     if (strictMode) {
@@ -148,4 +162,9 @@ const mockFetchResponse = (responseMap: ResponseMap, strictMode = false) => {
   });
 };
 
-export { mockFetchResponse, type MethodResponses, type ResponseMap, type ResponseMapEntry };
+const fetchCallsWithMethod = (method: string) =>
+  vi.mocked(globalThis.fetch).mock.calls.filter(([, payload]) =>
+    (payload as { method?: string } | undefined)?.method === method,
+  );
+
+export { fetchCallsWithMethod, mockFetchResponse, releaseDeferredResponse, type MethodResponses, type ResponseMap, type ResponseMapEntry };

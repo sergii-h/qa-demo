@@ -1,4 +1,4 @@
-import { render, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import InfoTaskModal from './infoTaskModal';
 import * as services from '../../services';
 import { TaskPriority, TaskStatus } from '../../interfaces/ITask';
@@ -49,5 +49,41 @@ describe('InfoTaskModal translation', () => {
     await waitFor(() => {
       expect(translationCalls).toHaveTranslations(messages as Record<string, unknown>);
     });
+  });
+
+  it.each([
+    { language: 'en', messages: enMessages },
+    { language: 'es', messages: esMessages },
+  ])('should have translations when task details fail to load in $language', async ({ language, messages }) => {
+    // given
+    resolvedLanguage = language;
+    vi.spyOn(services, 'getTask').mockRejectedValue(new Error('Request failed (500)'));
+    render(<InfoTaskModal taskId="task-translation" onClose={() => {}} />);
+
+    // then
+    await screen.findByTestId('load-error');
+    expect(translationCalls).toHaveTranslations(messages as Record<string, unknown>);
+  });
+
+  it.each([
+    { language: 'en', messages: enMessages },
+    { language: 'es', messages: esMessages },
+  ])('should have translations when description and dates are missing in $language', async ({ language, messages }) => {
+    // given
+    resolvedLanguage = language;
+    vi.spyOn(services, 'getTask').mockResolvedValue({
+      id: 'task-translation',
+      title: 'Task title',
+      description: '',
+      status: TaskStatus.TODO,
+      priority: TaskPriority.LOW,
+    });
+    render(<InfoTaskModal taskId="task-translation" onClose={() => {}} />);
+
+    // then
+    await screen.findByTestId('description');
+    await screen.findByTestId('created-date');
+    await screen.findByTestId('updated-date');
+    expect(translationCalls).toHaveTranslations(messages as Record<string, unknown>);
   });
 });

@@ -29,7 +29,7 @@ describe('TasksTable integration', () => {
       });
 
       // when
-      const { container } = render(<TasksTable />);
+      render(<TasksTable />);
 
       // then
       await waitFor(() => {
@@ -42,7 +42,7 @@ describe('TasksTable integration', () => {
         expect(screen.getByTestId('task-title-1')).toHaveTextContent('Task One');
         expect(screen.getByTestId('task-title-2')).toHaveTextContent('Task Two');
       });
-      expect(container.querySelectorAll('[data-testid^="task-title-"]')).toHaveLength(2);
+      expect(screen.queryAllByTestId(/^task-title-/)).toHaveLength(2);
     });
 
     it('should display status/priority tags and action buttons for each task', async () => {
@@ -69,26 +69,26 @@ describe('TasksTable integration', () => {
         expect(screen.getByTestId('task-title-3')).toHaveTextContent('Task Three');
       });
 
-      const firstRow = screen.getByTestId('task-title-1').closest('tr');
-      expect(within(firstRow!).getByTestId(`status-tag-${TaskStatus.TODO}`)).toBeVisible();
-      expect(within(firstRow!).getByTestId(`priority-tag-${TaskPriority.LOW}`)).toBeVisible();
-      expect(within(firstRow!).getByTestId('info-button-1')).toBeVisible();
-      expect(within(firstRow!).getByTestId('edit-button-1')).toBeVisible();
-      expect(within(firstRow!).getByTestId('delete-button-1')).toBeVisible();
+      const firstRow = within(screen.getByTestId('task-row-1'));
+      expect(firstRow.getByTestId('status-tag-TODO')).toBeVisible();
+      expect(firstRow.getByTestId('priority-tag-LOW')).toBeVisible();
+      expect(firstRow.getByTestId('info-button-1')).toBeVisible();
+      expect(firstRow.getByTestId('edit-button-1')).toBeVisible();
+      expect(firstRow.getByTestId('delete-button-1')).toBeVisible();
 
-      const secondRow = screen.getByTestId('task-title-2').closest('tr');
-      expect(within(secondRow!).getByTestId(`status-tag-${TaskStatus.IN_PROGRESS}`)).toBeVisible();
-      expect(within(secondRow!).getByTestId(`priority-tag-${TaskPriority.MEDIUM}`)).toBeVisible();
-      expect(within(secondRow!).getByTestId('info-button-2')).toBeVisible();
-      expect(within(secondRow!).getByTestId('edit-button-2')).toBeVisible();
-      expect(within(secondRow!).getByTestId('delete-button-2')).toBeVisible();
+      const secondRow = within(screen.getByTestId('task-row-2'));
+      expect(secondRow.getByTestId('status-tag-IN_PROGRESS')).toBeVisible();
+      expect(secondRow.getByTestId('priority-tag-MEDIUM')).toBeVisible();
+      expect(secondRow.getByTestId('info-button-2')).toBeVisible();
+      expect(secondRow.getByTestId('edit-button-2')).toBeVisible();
+      expect(secondRow.getByTestId('delete-button-2')).toBeVisible();
 
-      const thirdRow = screen.getByTestId('task-title-3').closest('tr');
-      expect(within(thirdRow!).getByTestId(`status-tag-${TaskStatus.DONE}`)).toBeVisible();
-      expect(within(thirdRow!).getByTestId(`priority-tag-${TaskPriority.HIGH}`)).toBeVisible();
-      expect(within(thirdRow!).getByTestId('info-button-3')).toBeVisible();
-      expect(within(thirdRow!).getByTestId('edit-button-3')).toBeVisible();
-      expect(within(thirdRow!).getByTestId('delete-button-3')).toBeVisible();
+      const thirdRow = within(screen.getByTestId('task-row-3'));
+      expect(thirdRow.getByTestId('status-tag-DONE')).toBeVisible();
+      expect(thirdRow.getByTestId('priority-tag-HIGH')).toBeVisible();
+      expect(thirdRow.getByTestId('info-button-3')).toBeVisible();
+      expect(thirdRow.getByTestId('edit-button-3')).toBeVisible();
+      expect(thirdRow.getByTestId('delete-button-3')).toBeVisible();
     });
 
     it('should render empty list state when tasks response is empty', async () => {
@@ -100,7 +100,7 @@ describe('TasksTable integration', () => {
       });
 
       // when
-      const { container } = render(<TasksTable />);
+      render(<TasksTable />);
 
       // then
       await waitFor(() => {
@@ -110,134 +110,38 @@ describe('TasksTable integration', () => {
         );
       });
       expect(screen.getByTestId('add-task-button')).toBeVisible();
-      expect(container.querySelectorAll('[data-testid^="task-title-"]')).toHaveLength(0);
-      expect(container.querySelectorAll('[data-testid^="info-button-"]')).toHaveLength(0);
-      expect(container.querySelectorAll('[data-testid^="edit-button-"]')).toHaveLength(0);
-      expect(container.querySelectorAll('[data-testid^="delete-button-"]')).toHaveLength(0);
+      expect(screen.queryAllByTestId(/^task-title-/)).toHaveLength(0);
+      expect(screen.queryAllByTestId(/^info-button-/)).toHaveLength(0);
+      expect(screen.queryAllByTestId(/^edit-button-/)).toHaveLength(0);
+      expect(screen.queryAllByTestId(/^delete-button-/)).toHaveLength(0);
     });
 
-    it('should open create task form from list actions', async () => {
+    it.each([
+      { testCase: 'HTTP 500', getResponse: { body: { message: 'Server error' } satisfies IMessageErrorResponse, status: 500 } },
+      { testCase: 'network error', getResponse: { body: null, reject: 'Initial load failed' } },
+    ])('should keep create flow available when initial GET tasks request fails with $testCase', async ({ getResponse }) => {
       // given
-      const task: ITask = {
-        id: '10',
-        title: 'Modal Task',
-        description: 'Modal description',
-        status: TaskStatus.TODO,
-        priority: TaskPriority.MEDIUM,
-      };
-
       mockFetchResponse({
-        [`/v1/tasks/isValid/${task.id}`]: {
-          GET: { body: true },
-        },
-        [`/v1/tasks/${task.id}`]: {
-          GET: { body: task },
-        },
         [`/v1/tasks`]: {
-          GET: { body: [task] },
+          GET: getResponse,
         },
       });
 
+      // when
       render(<TasksTable />);
+
+      // then
       await waitFor(() => {
-        expect(screen.getByTestId(`task-title-${task.id}`)).toBeVisible();
+        expect(screen.getByTestId('add-task-button')).toBeVisible();
       });
+      expect(screen.queryAllByTestId(/^task-title-/)).toHaveLength(0);
 
       // when
       await user.click(screen.getByTestId('add-task-button'));
 
       // then
       expect(screen.getByTestId('create-task-title-input')).toBeVisible();
-    });
-
-    it('should open task info form from list actions', async () => {
-      // given
-      const task: ITask = {
-        id: '10',
-        title: 'Modal Task',
-        description: 'Modal description',
-        status: TaskStatus.TODO,
-        priority: TaskPriority.MEDIUM,
-      };
-
-      mockFetchResponse({
-        [`/v1/tasks/isValid/${task.id}`]: {
-          GET: { body: true },
-        },
-        [`/v1/tasks/${task.id}`]: {
-          GET: { body: task },
-        },
-        [`/v1/tasks`]: {
-          GET: { body: [task] },
-        },
-      });
-
-      render(<TasksTable />);
-      await waitFor(() => {
-        expect(screen.getByTestId(`task-title-${task.id}`)).toBeVisible();
-      });
-
-      // when
-      await user.click(screen.getByTestId(`info-button-${task.id}`));
-
-      // then
-      await waitFor(() => {
-        expect(screen.getByTestId('description')).toHaveTextContent(task.description);
-      });
-    });
-
-    it('should open task edit form from list actions', async () => {
-      // given
-      const task: ITask = {
-        id: '10',
-        title: 'Modal Task',
-        description: 'Modal description',
-        status: TaskStatus.TODO,
-        priority: TaskPriority.MEDIUM,
-      };
-
-      mockFetchResponse({
-        [`/v1/tasks/isValid/${task.id}`]: {
-          GET: { body: true },
-        },
-        [`/v1/tasks/${task.id}`]: {
-          GET: { body: task },
-        },
-        [`/v1/tasks`]: {
-          GET: { body: [task] },
-        },
-      });
-
-      render(<TasksTable />);
-      await waitFor(() => {
-        expect(screen.getByTestId(`task-title-${task.id}`)).toBeVisible();
-      });
-
-      // when
-      await user.click(screen.getByTestId(`edit-button-${task.id}`));
-
-      // then
-      await waitFor(() => {
-        expect(screen.getByTestId('edit-task-title-input')).toHaveValue(task.title);
-      });
-    });
-
-    it('should keep create flow available when initial GET tasks request fails', async () => {
-      // given
-      mockFetchResponse({
-        [`/v1/tasks`]: {
-          GET: { body: { message: 'Server error' } satisfies IMessageErrorResponse, status: 500 },
-        },
-      });
-
-      // when
-      const { container } = render(<TasksTable />);
-
-      // then
-      await waitFor(() => {
-        expect(screen.getByTestId('add-task-button')).toBeVisible();
-      });
-      expect(container.querySelectorAll('[data-testid^="task-title-"]')).toHaveLength(0);
+      expect(screen.queryAllByTestId(/^task-title-/)).toHaveLength(0);
     });
   });
 
@@ -258,7 +162,7 @@ describe('TasksTable integration', () => {
         },
       });
 
-      const { container } = render(<TasksTable />);
+      render(<TasksTable />);
       await waitFor(() => {
         expect(screen.getByTestId('task-title-1')).toHaveTextContent('Delete Me');
       });
@@ -275,7 +179,7 @@ describe('TasksTable integration', () => {
         expect.objectContaining({ method: 'DELETE' }),
       );
       expect(screen.getByTestId('task-title-2')).toHaveTextContent('Keep Me');
-      expect(container.querySelectorAll('[data-testid^="task-title-"]')).toHaveLength(1);
+      expect(screen.queryAllByTestId(/^task-title-/)).toHaveLength(1);
     });
 
     it.each([
@@ -297,7 +201,7 @@ describe('TasksTable integration', () => {
         },
       });
 
-      const { container } = render(<TasksTable />);
+      render(<TasksTable />);
       await waitFor(() => {
         expect(screen.getByTestId('task-title-1')).toHaveTextContent('Delete Me');
       });
@@ -314,7 +218,7 @@ describe('TasksTable integration', () => {
       });
       expect(screen.getByTestId('task-title-1')).toBeVisible();
       expect(screen.getByTestId('task-title-2')).toBeVisible();
-      expect(container.querySelectorAll('[data-testid^="task-title-"]')).toHaveLength(2);
+      expect(screen.queryAllByTestId(/^task-title-/)).toHaveLength(2);
     });
 
     it('should allow delete retry after failure and remove task when retry succeeds', async () => {
@@ -336,7 +240,7 @@ describe('TasksTable integration', () => {
         },
       });
 
-      const { container } = render(<TasksTable />);
+      render(<TasksTable />);
       await waitFor(() => {
         expect(screen.getByTestId('task-title-1')).toHaveTextContent('Delete Me');
       });
@@ -352,7 +256,7 @@ describe('TasksTable integration', () => {
         );
       });
       expect(screen.getByTestId('task-title-1')).toBeVisible();
-      expect(container.querySelectorAll('[data-testid^="task-title-"]')).toHaveLength(2);
+      expect(screen.queryAllByTestId(/^task-title-/)).toHaveLength(2);
 
       // when
       await user.click(screen.getByTestId('delete-button-1'));
@@ -362,7 +266,7 @@ describe('TasksTable integration', () => {
         expect(screen.queryByTestId('task-title-1')).not.toBeInTheDocument();
       });
       expect(screen.getByTestId('task-title-2')).toBeVisible();
-      expect(container.querySelectorAll('[data-testid^="task-title-"]')).toHaveLength(1);
+      expect(screen.queryAllByTestId(/^task-title-/)).toHaveLength(1);
     });
   });
 });

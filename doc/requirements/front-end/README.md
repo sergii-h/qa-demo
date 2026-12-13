@@ -4,6 +4,8 @@ User stories with acceptance criteria and embedded test plans for all user-facin
 
 Acceptance criteria use platform-neutral wording. Backend and frontend epic numbers differ by design (e.g. BE Epic 1 = CRUD API, FE Epic 1 = task list).
 
+Displayed copy is owned by the client translation catalog (`src/locales/*/translation.json`, `res/values-*/strings.xml`, and the iOS string catalogs). A quoted label, tag, or error sentence in an acceptance criterion is the current catalog value. The translation scenario asserts that the screen uses the translation key. It does not repeat the sentence. A wording change belongs in the catalog.
+
 - **Test plan convention:** [ADR 003](../../adr/003-test-plan-integration-in-user-stories.md)
 - **Testing checklists:** [testing guide](../../testing-guide.md)
 
