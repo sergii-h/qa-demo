@@ -1,0 +1,3 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","1309","[desktop] should have no accessibility violations on task table","","Wed Dec 30 08:50:06 UTC 2026","passed","Wed Dec 30 08:50:07 UTC 2026","","Task table - accessibility","",""
+"","1122","[mobile] should have no accessibility violations on task table","","Wed Dec 30 08:50:14 UTC 2026","passed","Wed Dec 30 08:50:15 UTC 2026","","Task table - accessibility","",""

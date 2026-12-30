@@ -1,0 +1,7 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","2106","test_should_have_no_accessibility_violations_on_task_info_modal[chromium]","tests.task_info","Wed Dec 30 08:51:58 UTC 2026","passed","Wed Dec 30 08:52:00 UTC 2026","","test_task_info_accessibility","",""
+"","2367","test_should_have_no_accessibility_violations_on_create_task_form[webkit]","tests.create_task","Wed Dec 30 08:51:59 UTC 2026","passed","Wed Dec 30 08:52:02 UTC 2026","","test_create_task_accessibility","",""
+"","1796","test_should_have_no_accessibility_violations_on_task_table[chromium]","tests.task_table","Wed Dec 30 08:51:58 UTC 2026","passed","Wed Dec 30 08:52:00 UTC 2026","","test_task_table_accessibility","",""
+"","2096","test_should_have_no_accessibility_violations_on_task_info_modal[webkit]","tests.task_info","Wed Dec 30 08:52:01 UTC 2026","passed","Wed Dec 30 08:52:03 UTC 2026","","test_task_info_accessibility","",""
+"","1796","test_should_have_no_accessibility_violations_on_task_table[webkit]","tests.task_table","Wed Dec 30 08:52:01 UTC 2026","passed","Wed Dec 30 08:52:03 UTC 2026","","test_task_table_accessibility","",""
+"","2217","test_should_have_no_accessibility_violations_on_create_task_form[chromium]","tests.create_task","Wed Dec 30 08:51:58 UTC 2026","passed","Wed Dec 30 08:52:00 UTC 2026","","test_create_task_accessibility","",""
