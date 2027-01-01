@@ -11,8 +11,10 @@ env_default = File.join(root, '.env.e2e')
 Dotenv.load(env_local, env_default)
 
 require 'capybara/rspec'
+require 'capybara/selenium/driver'
 require 'allure-rspec'
 require 'selenium-webdriver'
+require_relative '../support/chrome_reset'
 
 require_relative '../support/test_config'
 require_relative '../data/devices'

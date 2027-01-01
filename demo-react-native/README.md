@@ -1,6 +1,6 @@
 # demo-react-native
 
-React Native · Expo 53 · TypeScript · React Navigation · React Native Paper
+React Native · Expo 55 · TypeScript · React Navigation · React Native Paper
 
 Mobile client for the Task Management app. Mirrors `demo-android` functionality against the same `demo-service` REST API.
 
@@ -12,7 +12,7 @@ Mobile client for the Task Management app. Mirrors `demo-android` functionality 
 
 ## Stack
 
-- React Native 0.79 · Expo 53 · TypeScript 5
+- React Native 0.83 · Expo 55 · TypeScript 5
 - React Navigation · React Native Paper · i18next
 - Jest · React Native Testing Library
 
@@ -34,8 +34,8 @@ Mobile client for the Task Management app. Mirrors `demo-android` functionality 
 
 ## Prerequisites
 
-- Node 22 (≥22.12.0)
-- Expo Go app on a device/emulator, or Android Studio / Xcode for native builds
+- Node 22 (≥22.13.0)
+- Expo Go app on a device/emulator, or Android Studio / Xcode 26+ for native builds
 - **Android SDK `platform-tools`** on `PATH` when using `npm run android` from Cursor or other IDE terminals (Android Studio’s terminal usually has this already):
 
 ```bash

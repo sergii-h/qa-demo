@@ -7,7 +7,7 @@ Black-box E2E tests for `demo-react-native` using [Maestro](https://maestro.mobi
 - Node.js 22+ ([asdf](https://asdf-vm.com/) — `.tool-versions`)
 - [Maestro CLI](https://maestro.mobile.dev/docs/getting-started/installing-maestro) — `curl -Ls "https://get.maestro.mobile.dev" | bash`; auto-detected at `~/.maestro/bin/maestro` (override with `MAESTRO_BIN`)
 - **Android:** SDK (`platform-tools`, emulator or device). `$HOME/Library/Android/sdk` (macOS), `$HOME/Android/Sdk` (Linux), or `ANDROID_HOME` / `ANDROID_SDK_ROOT`
-- **iOS (macOS only):** Xcode + iOS Simulator
+- **iOS (macOS only):** Xcode 26+ + iOS Simulator
 - Docker for WireMock / UAT stack
 
 From `e2e/maestro`:

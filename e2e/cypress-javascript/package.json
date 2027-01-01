@@ -29,7 +29,7 @@
     "@cypress/webpack-preprocessor": "^6.0.2",
     "@shelex/cypress-allure-plugin": "^2.41.2",
     "axios": "^1.22.0",
-    "cypress": "^15.16.0",
+    "cypress": "^15.21.2",
     "cypress-axe": "^1.6.0",
     "cypress-split": "^1.24.25",
     "dotenv": "^16.4.5"
