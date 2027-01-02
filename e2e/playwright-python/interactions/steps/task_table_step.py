@@ -19,14 +19,14 @@ class TaskTableStep:
     @step("Open create task form")
     def open_create_task_form(self) -> CreateTaskStep:
         self._main_page.create_task_button.click()
-        expect(self._create_task_form.submit_button).to_be_visible()
+        expect(self._create_task_form.dialog).to_be_visible()
         return CreateTaskStep(self._page)
 
     @step("Open task info for task '{title}'")
     def open_task_info_form(self, title: str) -> None:
         task_id = self._resolve_task_id(title)
         self._main_page.task_info_button_by_id(task_id).click()
-        expect(self._task_info_modal.title).to_be_visible()
+        expect(self._task_info_modal.dialog).to_be_visible()
 
     @step("Open edit form for task '{title}'")
     def open_edit_task_form(self, title: str) -> EditTaskStep:
