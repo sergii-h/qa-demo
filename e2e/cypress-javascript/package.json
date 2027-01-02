@@ -20,14 +20,16 @@
   },
   "overrides": {
     "uuid": "11.1.1",
-    "braces": "file:../../../../vendor/braces"
+    "braces": "file:../../../../vendor/braces",
+    "cross-spawn": "7.1.1",
+    "terser": "5.51.3"
   },
   "devDependencies": {
     "@cypress/grep": "^4.1.0",
     "@cypress/webpack-preprocessor": "^6.0.2",
     "@shelex/cypress-allure-plugin": "^2.41.2",
-    "axios": "^1.20.0",
-    "cypress": "^15.16.0",
+    "axios": "^1.22.0",
+    "cypress": "^15.21.2",
     "cypress-axe": "^1.6.0",
     "cypress-split": "^1.24.25",
     "dotenv": "^16.4.5"

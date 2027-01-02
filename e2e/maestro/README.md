@@ -7,7 +7,7 @@ Black-box E2E tests for `demo-react-native` using [Maestro](https://maestro.mobi
 - Node.js 22+ ([asdf](https://asdf-vm.com/) — `.tool-versions`)
 - [Maestro CLI](https://maestro.mobile.dev/docs/getting-started/installing-maestro) — `curl -Ls "https://get.maestro.mobile.dev" | bash`; auto-detected at `~/.maestro/bin/maestro` (override with `MAESTRO_BIN`)
 - **Android:** SDK (`platform-tools`, emulator or device). `$HOME/Library/Android/sdk` (macOS), `$HOME/Android/Sdk` (Linux), or `ANDROID_HOME` / `ANDROID_SDK_ROOT`
-- **iOS (macOS only):** Xcode + iOS Simulator
+- **iOS (macOS only):** Xcode 26+ + iOS Simulator
 - Docker for WireMock / UAT stack
 
 From `e2e/maestro`:
@@ -154,6 +154,6 @@ Android and iOS Maestro jobs run from `.github/workflows/react-native-e2e.yml`.
 
 **iOS** — `run-ios-maestro-ci.sh` (build → install → npm test). WireMock via standalone Java JAR (`wiremock-backend:standalone`) — no Docker. **UAT is not run in CI**: GitHub-hosted macOS ARM runners lack Apple virtualization, so Colima/Docker cannot start — run locally (`npm run build:ios:uat`, full stack on `localhost:8080`). Boots **iPhone 16 on iOS 18.x**, passes `platform=iOS Simulator,id=…` to `xcodebuild` (generic `arch=` fails with multiple runtimes); `MAESTRO_DEVICE` set from the same UDID.
 
-**Android** — `run-android-maestro-ci.sh` inside `android-emulator-runner` (multiline `script:` runs each line in a separate shell — variables do not persist). **UAT** uses the full Docker stack on `ubuntu-22.04`.
+**Android** — `run-android-maestro-ci.sh` inside `android-emulator-runner` on a **Pixel 6** AVD, API 34 x86_64 (multiline `script:` runs each line in a separate shell — variables do not persist). **UAT** uses the full Docker stack on `ubuntu-22.04`.
 
 All iOS jobs use **`macos-15` (Apple Silicon)** with `arm64` simulator builds. API URLs use `http://localhost:…` on the simulator.

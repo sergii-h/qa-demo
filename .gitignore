@@ -44,3 +44,12 @@ __pycache__/
 /e2e/capybara-ruby/screenshots/
 /e2e/capybara-ruby/allure-results/
 /e2e/capybara-ruby/.rspec_status
+/e2e/maestro/allure-results-ios-accessibility/
+/e2e/maestro/allure-results-android-accessibility/
+/e2e/maestro/allure-results-android-e2e/
+/e2e/maestro/.maestro-output-android-accessibility/
+/e2e/maestro/.maestro-output-android-e2e/
+/e2e/maestro/.maestro-output-android-uat/
+/e2e/maestro/.maestro-output-ios-accessibility/
+/e2e/maestro/.maestro-output-ios-e2e/
+/e2e/maestro/allure-results-android-uat/

@@ -6,6 +6,7 @@ from data.task_priority import TaskPriority
 class CreateTaskForm:
     def __init__(self, page: Page):
         self._page = page
+        self.dialog: Locator = page.locator("#create-task-modal.p-dialog-enter-done")
         self.title_input: Locator = page.get_by_test_id("create-task-title-input")
         self.description_input: Locator = page.locator("#description")
         self.status_dropdown: Locator = page.get_by_test_id("status-dropdown")

@@ -63,7 +63,7 @@ A full-stack Task Management app used as a test-strategy demo. The domain is int
 | Frontend | TypeScript 5 · React 18 · PrimeReact 10 · Vite 8 · Node 22 |
 | Android | Kotlin · Jetpack Compose · Material 3 · Retrofit + Moshi · ViewModel + StateFlow · Min SDK 26 · Target SDK 35 |
 | iOS | Swift · SwiftUI · URLSession + Codable · `@Observable` + async/await · iOS 17+ |
-| React Native | Expo 53 · TypeScript · React Navigation · React Native Paper |
+| React Native | Expo 55 · TypeScript · React Navigation · React Native Paper |
 | Unit | JUnit5 + Mockito (BE) · Vitest 4 (FE) · JUnit4 + MockK + Robolectric (Android) · Swift Testing (iOS) · Jest (React Native) |
 | Integration | JUnit5 + TestContainers (BE) · Vitest 4 + RTL (FE) · MockWebServer + Robolectric (Android) · URLProtocol stubbing (iOS) · Jest + RNTL (React Native) |
 | Contract | Pact — HTTP (FE↔BE + Android↔BE + iOS↔BE + React Native↔BE) + Kafka message (notification-service↔BE) |

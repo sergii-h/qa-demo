@@ -41,7 +41,7 @@ runs:
     - name: Setup Android SDK
       uses: android-actions/setup-android@v3
       with:
-        packages: platform-tools platforms;android-35 build-tools;35.0.0
+        packages: platform-tools platforms;android-36 build-tools;36.0.0
 
     - name: Install Maestro runner dependencies
       shell: bash
@@ -60,6 +60,7 @@ runs:
         api-level: 34
         target: google_apis
         arch: x86_64
+        profile: pixel_6
         disable-animations: true
         emulator-boot-timeout: 900
         script: bash e2e/maestro/scripts/run-android-maestro-ci.sh "${{ inputs.api-base-url }}" "${{ inputs.npm-script }}"
