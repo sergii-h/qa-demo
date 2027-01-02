@@ -1,3 +1,3 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"Location - spec/create_task/create_task_uat_spec.rb:12","3471","[desktop] should create task","Desktop Chrome","Sat Jan 02 10:00:49 UTC 2027","passed","Sat Jan 02 10:00:53 UTC 2027","","Create task","create_task_uat_spec",""
-"Location - spec/create_task/create_task_uat_spec.rb:12","2303","[mobile] should create task","Mobile (iPhone 12 Pro viewport)","Sat Jan 02 10:00:55 UTC 2027","passed","Sat Jan 02 10:00:57 UTC 2027","","Create task","create_task_uat_spec",""
+"Location - spec/create_task/create_task_uat_spec.rb:12","3486","[desktop] should create task","Desktop Chrome","Sat Jan 02 12:48:02 UTC 2027","passed","Sat Jan 02 12:48:06 UTC 2027","","Create task","create_task_uat_spec",""
+"Location - spec/create_task/create_task_uat_spec.rb:12","2312","[mobile] should create task","Mobile (iPhone 12 Pro viewport)","Sat Jan 02 12:48:08 UTC 2027","passed","Sat Jan 02 12:48:10 UTC 2027","","Create task","create_task_uat_spec",""

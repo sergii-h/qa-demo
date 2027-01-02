@@ -1,3 +1,3 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"","2928","[mobile] should create task","","Sat Jan 02 10:03:38 UTC 2027","passed","Sat Jan 02 10:03:41 UTC 2027","","Create task","",""
-"","4117","[desktop] should create task","","Sat Jan 02 10:03:26 UTC 2027","passed","Sat Jan 02 10:03:30 UTC 2027","","Create task","",""
+"","3618","[desktop] should create task","","Sat Jan 02 12:48:28 UTC 2027","passed","Sat Jan 02 12:48:32 UTC 2027","","Create task","",""
+"","2714","[mobile] should create task","","Sat Jan 02 12:48:37 UTC 2027","passed","Sat Jan 02 12:48:40 UTC 2027","","Create task","",""

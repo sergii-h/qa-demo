@@ -1,2 +1,2 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"","3205","Should create task","Desktop Chrome (chromium)","Sat Jan 02 10:01:22 UTC 2027","passed","Sat Jan 02 10:01:25 UTC 2027","Create task UAT","bdd/features/create-task/create-task.uat.feature.spec.js","",""
+"","2942","Should create task","Desktop Chrome (chromium)","Sat Jan 02 12:47:20 UTC 2027","passed","Sat Jan 02 12:47:23 UTC 2027","Create task UAT","bdd/features/create-task/create-task.uat.feature.spec.js","",""

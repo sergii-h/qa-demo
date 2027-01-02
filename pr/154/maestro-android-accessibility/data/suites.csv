@@ -1,4 +1,4 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"","23583","should have no accessibility violations on task info form","","Sat Jan 02 10:09:20 UTC 2027","passed","Sat Jan 02 10:09:44 UTC 2027","","","",""
-"","18881","should have no accessibility violations on task table when tasks loaded","","Sat Jan 02 10:09:44 UTC 2027","passed","Sat Jan 02 10:10:03 UTC 2027","","","",""
-"","21255","should have no accessibility violations on create task form","","Sat Jan 02 10:08:59 UTC 2027","passed","Sat Jan 02 10:09:20 UTC 2027","","","",""
+"","45193","should have no accessibility violations on create task form","","Sat Jan 02 12:56:17 UTC 2027","failed","Sat Jan 02 12:57:02 UTC 2027","","","",""
+"","43273","should have no accessibility violations on task table when tasks loaded","","Sat Jan 02 12:57:47 UTC 2027","failed","Sat Jan 02 12:58:31 UTC 2027","","","",""
+"","45097","should have no accessibility violations on task info form","","Sat Jan 02 12:57:02 UTC 2027","failed","Sat Jan 02 12:57:47 UTC 2027","","","",""
