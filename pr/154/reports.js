@@ -355,7 +355,61 @@ function renderTestRun(testRun) {
   `;
 }
 
-function renderPage() {
+async function reportAvailability(href) {
+  try {
+    const response = await fetch(href, { cache: 'no-store' });
+    if (!response.ok) {
+      return 'missing';
+    }
+    const html = await response.text();
+    if (html.includes('name="qa-demo-report-status" content="not-run"')) {
+      return 'not-run';
+    }
+    return 'available';
+  } catch {
+    return 'missing';
+  }
+}
+
+const UNAVAILABLE_REPORT_COPY = {
+  'not-run': {
+    title: 'This suite did not run for this commit',
+    meta: 'suite did not run for this commit',
+  },
+  missing: {
+    title: 'Report was not published',
+    meta: 'report was not published',
+  },
+};
+
+function disableReportAction(link, availability) {
+  const copy = UNAVAILABLE_REPORT_COPY[availability] ?? UNAVAILABLE_REPORT_COPY.missing;
+  const disabled = document.createElement('span');
+  disabled.className = `${link.className} report-action--disabled`;
+  disabled.setAttribute('aria-disabled', 'true');
+  disabled.title = copy.title;
+  disabled.innerHTML = link.innerHTML;
+  link.replaceWith(disabled);
+
+  const meta = disabled.closest('.suite-row')?.querySelector('.meta');
+  if (meta && !meta.textContent.includes(copy.meta)) {
+    meta.textContent = `${meta.textContent} · ${copy.meta}`;
+  }
+}
+
+async function disableUnavailableReports() {
+  const links = [...document.querySelectorAll('a.report-action[href]')];
+  await Promise.all(
+    links.map(async (link) => {
+      const availability = await reportAvailability(link.getAttribute('href'));
+      if (availability !== 'available') {
+        disableReportAction(link, availability);
+      }
+    }),
+  );
+}
+
+async function renderPage() {
   const page = isPullRequestPage() ? PAGE.pr : PAGE.master;
   document.title = page.title;
 
@@ -369,6 +423,8 @@ function renderPage() {
 
     <footer>Reports are published together after web, Android Compose, iOS XCUITest, and Maestro React Native E2E suites finish in CI.</footer>
   `;
+
+  await disableUnavailableReports();
 }
 
 renderPage();
