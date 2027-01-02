@@ -53,6 +53,7 @@ runs:
         PAGES_BASE: ${{ steps.publish.outputs.pages-base }}
         HEAD_SHA: ${{ inputs.head-sha }}
         TRIGGER_EVENT: ${{ inputs.trigger-event }}
+        PR_NUMBER: ${{ inputs.pr-number }}
       run: |
         set -euo pipefail
         staging="allure-pages-staging"
@@ -65,6 +66,54 @@ runs:
           cp .github/allure-pages/reports.js "$staging/reports.js"
           cp -R .github/allure-pages/assets "$staging/assets"
         fi
+
+        git fetch origin gh-pages --depth=1 || true
+
+        pages_report_path() {
+          local destination="$1"
+          if [ "$TRIGGER_EVENT" = "pull_request" ] && [ -n "${PR_NUMBER:-}" ]; then
+            echo "pr/${PR_NUMBER}/${destination}/index.html"
+          else
+            echo "${destination}/index.html"
+          fi
+        }
+
+        published_report_exists() {
+          local destination="$1"
+          git cat-file -e "origin/gh-pages:$(pages_report_path "$destination")" 2>/dev/null
+        }
+
+        write_not_run_report() {
+          local destination="$1"
+          mkdir -p "$staging/$destination"
+          cat > "$staging/$destination/index.html" <<'EOF'
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <meta name="qa-demo-report-status" content="not-run">
+          <title>Suite did not run</title>
+        </head>
+        <body>
+          <h1>Suite did not run</h1>
+          <p>This suite did not run for this commit, so CI has no results to publish.</p>
+        </body>
+        </html>
+        EOF
+        }
+
+        handle_missing_report() {
+          local destination="$1"
+          local artifact="$2"
+          echo "No report artifacts for ${destination} (${artifact}); skipping."
+          if published_report_exists "$destination"; then
+            echo "Keeping previously published ${destination} report."
+            return
+          fi
+          echo "Publishing not-run page for ${destination}."
+          write_not_run_report "$destination"
+        }
 
           mapfile -t RUN_IDS < <(gh api \
             "repos/${{ github.repository }}/actions/runs?head_sha=${HEAD_SHA}&event=${TRIGGER_EVENT}&per_page=100" \
@@ -121,7 +170,7 @@ runs:
           mkdir -p "$workdir/results"
 
           if ! download_artifact "$artifact" "$workdir/results"; then
-            echo "No Allure results for ${destination} (${artifact}); skipping."
+            handle_missing_report "$destination" "$artifact"
             continue
           fi
 
@@ -143,7 +192,7 @@ runs:
           rm -rf "$staging/$destination"
 
           if ! download_artifact "$artifact" "$staging/$destination"; then
-            echo "No Playwright HTML report for ${destination} (${artifact}); skipping."
+            handle_missing_report "$destination" "$artifact"
             continue
           fi
         done
