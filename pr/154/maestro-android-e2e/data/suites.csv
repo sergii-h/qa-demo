@@ -1,0 +1,6 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","73185","should update task when edit form submitted","","Fri Jan 01 23:00:45 UTC 2027","failed","Fri Jan 01 23:01:58 UTC 2027","","","",""
+"","20576","should switch UI to Spanish when ES is selected","","Fri Jan 01 23:02:20 UTC 2027","passed","Fri Jan 01 23:02:40 UTC 2027","","","",""
+"","21014","should display task details when info opened","","Fri Jan 01 23:01:59 UTC 2027","passed","Fri Jan 01 23:02:20 UTC 2027","","","",""
+"","77207","should create task when form submitted with valid data","","Fri Jan 01 22:59:07 UTC 2027","failed","Fri Jan 01 23:00:24 UTC 2027","","","",""
+"","20663","should remove task from list when delete succeeds","","Fri Jan 01 23:00:24 UTC 2027","passed","Fri Jan 01 23:00:45 UTC 2027","","","",""
